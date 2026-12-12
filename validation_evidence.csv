@@ -1,0 +1,8 @@
+case_id,validation_check,expected_result,observed_result,evidence,pass_fail
+V-01,Row count: practice-data.csv has 24 events,24 data rows,24 data rows transcribed (EVENT-0001 to EVENT-0024),Counted rows in practice-data.csv,PASS
+V-02,"Distinct assets: only LAB-01, LAB-02, LAB-03 appear",3 distinct assets,"3 distinct assets: LAB-01 (8 events), LAB-02 (9 events), LAB-03 (7 events)",Unique values in asset column,PASS
+V-03,No invented owners,"Owner = Not supplied, no names added",All 3 register rows show 'Not supplied in practice-data.csv - not invented',Checked owner column in asset_register.csv,PASS
+V-04,No invented assets / events,Register event_count sums to 24,8 + 9 + 7 = 24,"Summed event_count, cross-checked event_ids",PASS
+V-05,Field values preserved exactly,service/severity/event_type/decision copied verbatim,"All values match screenshot transcription, no normalisation beyond case as shown","Spot-check EVENT-0003, EVENT-0008, EVENT-0024 against image",PASS
+V-06,Data dictionary matches practice-data columns,"6 fields in dictionary = 6 columns in practice-data.csv, same names/order","6 fields, same names/order: event_id, asset, service, severity, event_type, decision",Compared data_dictionary.csv to practice-data.csv header,PASS
+V-07,"event_id preserved as text, not converted to number/date",EVENT-0001 stays text with leading zeros,EVENT-0001 to EVENT-0024 kept as text in CSV,"Checked CSV: no 1, 2, or date conversion",PASS
